@@ -12,27 +12,27 @@ ENTRY(_start);
 
 // 告诉链接器内核的各个部分最终放入镜像的位置
 SECTIONS {
-   // 开始位置
+        // 开始位置
 	. = 0x100000;
 
-   // 首先需要multiboot header，因为bootloader需要靠它识别
-   // 接下来才是.text section
+        // 首先需要multiboot header，因为bootloader需要靠它识别
+        // 接下来才是.text section
 	.text : {
 		*(multiboot)
 		*(.text)
 	}
 
-   // Read-only 数据
+        // Read-only 数据
 	.rodata ALIGN(4096) : {
 		*(.rodata)
 	}
 
-   // Read-write 数据
+        // Read-write 数据
 	.data ALIGN(4096) : {
 		*(.data)
 	}
 
-   // Read-write 数据
+        // Read-write 数据
 	.bss ALIGN(4096) : {
 		*(.bss)
 	}
@@ -58,11 +58,11 @@ kernel/src/arch/i686/start.S
 .global _start
 .type _start, @function
 _start:
-    // 到这里，bootloader已经加载内核到32位保护模式在x86的
-    // 机器上。中断被关闭，内存页不可用，内核对CPU有完全控制
-    // 权。
+        // 到这里，bootloader已经加载内核到32位保护模式在x86的
+        // 机器上。中断被关闭，内存页不可用，内核对CPU有完全控制
+        // 权。
 
-    // 设置栈，设置esp寄存器指向内核栈顶
+        // 设置栈，设置esp寄存器指向内核栈顶
 	mov $kernel_stack, %esp
 
 	push $0
@@ -72,16 +72,16 @@ _start:
 	push %ebx
 	push %eax
 
-    // 调用C++语言内核
+        // 调用C++语言内核
 	call kernel_main
 
 // 如果系统出现奇奇怪怪的问题，由内核的C代码return，将电脑进入死循环
 _halt:
-    // 关闭中断
+        // 关闭中断
 	cli
-    // 停止CPU
+        // 停止CPU
 	hlt
-    // 如果没有停止，再试一次
+        // 如果没有停止，再试一次
 	jmp _halt
 // 设置_start为当前地址'.'，减去开始地址，是为了debugging或者调用跟踪
 .size _start, . - _start
@@ -115,7 +115,7 @@ extern "C" void kernel_main(uint32_t, uintptr_t)
 		for (size_t i = 0; i < 23; i++)
 		{
 				video[2 * i] = hello[i];
-                // 0x07为亮灰色前景色黑背景
+                                // 0x07为亮灰色前景色黑背景
 				video[2 * i + 1] = 0x07;
 		}
 }
